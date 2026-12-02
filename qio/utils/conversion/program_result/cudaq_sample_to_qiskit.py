@@ -73,6 +73,8 @@ def _deserialize_to_dict(data: List[int]) -> Dict[str, Dict[str, int]]:
 def convert(result_str: str, **kwargs) -> Result:
     parsed_data, memory = _deserialize_to_dict(result_str)
     experiment_results = []
+    nb_qubits  = len(memory[0]) if memory else 0
+    success = nb_qubits > 0
 
     for reg_name, counts in parsed_data.items():
         shots = sum(counts.values())
@@ -82,9 +84,9 @@ def convert(result_str: str, **kwargs) -> Result:
 
         exp_res = ExperimentResult(
             shots=shots,
-            success=True,
+            success=success,
             data=data_payload,
-            header={"name": reg_name, "memory": True},
+            header={"name": reg_name, "memory": True, "n_qubits": nb_qubits},
             status="Done",
         )
         experiment_results.append(exp_res)

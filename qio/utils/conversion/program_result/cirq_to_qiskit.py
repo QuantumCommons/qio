@@ -131,10 +131,12 @@ def __make_expresult_from_cirq_result(
     )
 
     histogram = dict(counter)
+    n_qubits = len(memory[0]) if memory else 0
 
     return ExperimentResult(
+        header={"n_qubits": n_qubits},
         shots=repetitions,
-        success=True,
+        success=n_qubits > 0,
         data=ExperimentResultData(
             counts={
                 __make_bin_from_result_array(key): value
