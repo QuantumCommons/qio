@@ -38,7 +38,11 @@ def convert(result_dict: dict, **kwargs) -> Result:
     for experiment in results:
         exp_data = experiment.get("data", {})
         counts = exp_data.get("counts", None)
-        n_qubits = experiment["header"]["n_qubits"]
+        header = experiment.get("header", {})
+        n_qubits = header.get("n_qubits", None)
+
+        if not n_qubits and counts:
+            n_qubits = len(list(counts.keys())[0])
 
         if counts:
             new_counts = {}
